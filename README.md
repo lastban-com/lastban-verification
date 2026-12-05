@@ -47,7 +47,7 @@ The official `.exe` is **built by GitHub itself** from this code (see [`.github/
 never on our computers. Each [release](../../releases) lists the file's SHA-256.
 
 - **Compare the fingerprint**: in PowerShell, `Get-FileHash .\Lastban-Verification.exe` must match `SHA256SUMS.txt` of the release.
-- **Verify GitHub's signature**: `gh attestation verify Lastban-Verification.exe --repo lastban/lastban-verification`
+- **Verify GitHub's signature**: `gh attestation verify Lastban-Verification.exe --repo lastban-com/lastban-verification`
 - **Build it yourself**: install the Go version written in [`go.mod`](go.mod), then run
   `powershell -ExecutionPolicy Bypass -File build.ps1`. You get the exact same file, byte for byte.
 
@@ -105,7 +105,7 @@ Le `.exe` officiel est **compilé par GitHub lui-même** à partir de ce code (v
 jamais sur nos ordinateurs. Chaque [version](../../releases) indique l'empreinte SHA-256 du fichier.
 
 - **Comparer l'empreinte** : dans PowerShell, `Get-FileHash .\Lastban-Verification.exe` doit correspondre au `SHA256SUMS.txt` de la version.
-- **Vérifier la signature de GitHub** : `gh attestation verify Lastban-Verification.exe --repo lastban/lastban-verification`
+- **Vérifier la signature de GitHub** : `gh attestation verify Lastban-Verification.exe --repo lastban-com/lastban-verification`
 - **Le compiler toi-même** : installe la version de Go indiquée dans [`go.mod`](go.mod), puis lance
   `powershell -ExecutionPolicy Bypass -File build.ps1`. Tu obtiens exactement le même fichier, octet pour octet.
 
