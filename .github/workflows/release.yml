@@ -24,8 +24,8 @@ jobs:
       - name: Build
         shell: pwsh
         run: |
-          ./build.ps1 | Tee-Object -Variable hash
-          "$($hash[-1])  Lastban-Verification.exe" | Out-File -Encoding ascii bin/SHA256SUMS.txt
+          $hash = ./build.ps1 | Select-Object -Last 1
+          "$hash  Lastban-Verification.exe" | Out-File -Encoding ascii bin/SHA256SUMS.txt
           Get-Content bin/SHA256SUMS.txt
       - uses: actions/attest-build-provenance@v2
         with:
