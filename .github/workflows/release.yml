@@ -1,0 +1,37 @@
+# Official build. When a version tag (v1.2.3) is pushed, GitHub itself compiles the tool from this
+# public code on its own machines, signs a build attestation, and publishes the .exe with its SHA-256.
+# Nobody, not even Lastban, can upload a different file under this release without it showing.
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write      # create the release
+  id-token: write      # sign the attestation
+  attestations: write  # publish the attestation
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: false
+      - name: Build
+        shell: pwsh
+        run: |
+          ./build.ps1 | Tee-Object -Variable hash
+          "$($hash[-1])  Lastban-Verification.exe" | Out-File -Encoding ascii bin/SHA256SUMS.txt
+          Get-Content bin/SHA256SUMS.txt
+      - uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: bin/Lastban-Verification.exe
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            bin/Lastban-Verification.exe
+            bin/SHA256SUMS.txt

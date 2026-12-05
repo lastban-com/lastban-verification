@@ -1,0 +1,114 @@
+# Lastban-Verification
+
+**English** · [Français](#français)
+
+This is the full source code of **Lastban-Verification.exe**, the small tool a FiveM server protected by
+[Lastban](https://lastban.com) asks you to run once. It is public so you can see exactly what you run.
+
+## What it does
+
+1. Asks for the 6-character code shown in FiveM.
+2. Finds your PC's **TPM 2.0 chip** (the security chip built into almost every PC since ~2016, the same one
+   Windows 11 requires) and reads its **public** key and manufacturer certificate.
+3. Sends that public data to Lastban, which replies with a cryptographic challenge only the real chip can
+   solve. This is what makes spoofers and fake chips useless.
+4. Shows the result and closes.
+
+Every line is commented: start with [`main.go`](main.go), the whole check is in the `run()` function.
+
+## What it does NOT do
+
+- ❌ No installation, nothing running in the background, nothing starting with Windows
+- ❌ No administrator rights needed
+- ❌ Does not read your files, games, browser, Discord or anything else
+- ❌ Does not send your IP address, username, PC name or hardware list
+- ❌ Never sees any private key: private keys cannot leave a TPM chip, by design
+
+## What is sent, what is kept
+
+| Sent to Lastban | Kept by Lastban |
+|---|---|
+| the code from FiveM, the tool version | |
+| the TPM's **public** key and its manufacturer certificate | only a keyed hash (fingerprint) of the public key |
+| the public part of an attestation key, and the answer to the challenge | nothing |
+
+## What it leaves on your PC
+
+So that the next check is instant, the tool keeps:
+
+- `%LOCALAPPDATA%\Lastban\ak.blob`: a reference to its key (useless on any other PC)
+- one key named `lastban-ak` inside your TPM (Windows "Microsoft Platform Crypto Provider")
+
+To remove both: `Lastban-Verification.exe --cleanup`
+
+## Check that the download is this code
+
+The official `.exe` is **built by GitHub itself** from this code (see [`.github/workflows/release.yml`](.github/workflows/release.yml)),
+never on our computers. Each [release](../../releases) lists the file's SHA-256.
+
+- **Compare the fingerprint**: in PowerShell, `Get-FileHash .\Lastban-Verification.exe` must match `SHA256SUMS.txt` of the release.
+- **Verify GitHub's signature**: `gh attestation verify Lastban-Verification.exe --repo OWNER/lastban-verification`
+- **Build it yourself**: install the Go version written in [`go.mod`](go.mod), then run
+  `powershell -ExecutionPolicy Bypass -File build.ps1`. You get the exact same file, byte for byte.
+
+## Questions, security issues
+
+Found something that worries you? Open an [issue](../../issues), or for a security problem, contact us privately
+on the Lastban Discord.
+
+---
+
+## Français
+
+Voici le code source complet de **Lastban-Verification.exe**, le petit outil qu'un serveur FiveM protégé par
+[Lastban](https://lastban.com) te demande de lancer une fois. Il est public pour que tu voies exactement ce que tu lances.
+
+### Ce qu'il fait
+
+1. Il te demande le code de 6 caractères affiché dans FiveM.
+2. Il trouve la **puce TPM 2.0** de ton PC (la puce de sécurité présente sur presque tous les PC depuis 2016,
+   celle que Windows 11 exige) et lit sa clé **publique** et le certificat du fabricant.
+3. Il envoie ces données publiques à Lastban, qui répond par un défi cryptographique que seule la vraie puce
+   peut résoudre. C'est ce qui rend les spoofers et les fausses puces inutiles.
+4. Il affiche le résultat et se ferme.
+
+Chaque ligne est commentée : commence par [`main.go`](main.go), toute la vérification est dans la fonction `run()`.
+
+### Ce qu'il ne fait PAS
+
+- ❌ Pas d'installation, rien en arrière-plan, rien au démarrage de Windows
+- ❌ Pas besoin des droits administrateur
+- ❌ Ne lit pas tes fichiers, tes jeux, ton navigateur, ton Discord ni rien d'autre
+- ❌ N'envoie pas ton adresse IP, ton nom d'utilisateur, le nom du PC ni la liste de ton matériel
+- ❌ Ne voit jamais aucune clé privée : une clé privée ne peut pas sortir d'une puce TPM, c'est le principe
+
+### Ce qui est envoyé, ce qui est gardé
+
+| Envoyé à Lastban | Gardé par Lastban |
+|---|---|
+| le code de FiveM, la version de l'outil | |
+| la clé **publique** de la puce et le certificat du fabricant | seulement une empreinte chiffrée (hash) de la clé publique |
+| la partie publique d'une clé d'attestation, et la réponse au défi | rien |
+
+### Ce qu'il laisse sur ton PC
+
+Pour que la vérification suivante soit instantanée, l'outil garde :
+
+- `%LOCALAPPDATA%\Lastban\ak.blob` : une référence vers sa clé (inutilisable sur un autre PC)
+- une clé nommée `lastban-ak` dans ta puce TPM (« Microsoft Platform Crypto Provider » de Windows)
+
+Pour tout supprimer : `Lastban-Verification.exe --cleanup`
+
+### Vérifier que le fichier téléchargé est bien ce code
+
+Le `.exe` officiel est **compilé par GitHub lui-même** à partir de ce code (voir [`.github/workflows/release.yml`](.github/workflows/release.yml)),
+jamais sur nos ordinateurs. Chaque [version](../../releases) indique l'empreinte SHA-256 du fichier.
+
+- **Comparer l'empreinte** : dans PowerShell, `Get-FileHash .\Lastban-Verification.exe` doit correspondre au `SHA256SUMS.txt` de la version.
+- **Vérifier la signature de GitHub** : `gh attestation verify Lastban-Verification.exe --repo OWNER/lastban-verification`
+- **Le compiler toi-même** : installe la version de Go indiquée dans [`go.mod`](go.mod), puis lance
+  `powershell -ExecutionPolicy Bypass -File build.ps1`. Tu obtiens exactement le même fichier, octet pour octet.
+
+### Questions, failles de sécurité
+
+Un truc t'inquiète ? Ouvre une [issue](../../issues), ou pour une faille de sécurité, contacte-nous en privé sur le Discord Lastban.
