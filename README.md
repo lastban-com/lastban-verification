@@ -28,7 +28,7 @@ Every line is commented: start with [`main.go`](main.go), the whole check is in 
 
 | Sent to Lastban | Kept by Lastban |
 |---|---|
-| the code from FiveM, the tool version | |
+| the code from FiveM, the tool version, your Windows language (fr/en) | |
 | the TPM's **public** key and its manufacturer certificate | only a keyed hash (fingerprint) of the public key |
 | the public part of an attestation key, and the answer to the challenge | nothing |
 
@@ -86,7 +86,7 @@ Chaque ligne est commentée : commence par [`main.go`](main.go), toute la vérif
 
 | Envoyé à Lastban | Gardé par Lastban |
 |---|---|
-| le code de FiveM, la version de l'outil | |
+| le code de FiveM, la version de l'outil, la langue de ton Windows (fr/en) | |
 | la clé **publique** de la puce et le certificat du fabricant | seulement une empreinte chiffrée (hash) de la clé publique |
 | la partie publique d'une clé d'attestation, et la réponse au défi | rien |
 

@@ -173,6 +173,7 @@ func run(server, code string) bool {
 	// Step 4: send the PUBLIC data to Lastban. This is EVERYTHING the tool sends at this step:
 	//   - code        : the 6 characters from FiveM
 	//   - toolVersion : this program's version
+	//   - lang        : "fr" or "en" (Windows display language), so the server answers in your language
 	//   - ek          : the TPM's public key, its manufacturer certificate (or where to download it),
 	//                   the manufacturer's intermediate certificates, and the manufacturer name
 	//   - ak          : the public part of the attestation key and the TPM's signed description of it
@@ -187,7 +188,7 @@ func run(server, code string) bool {
 		InSymSeed    string `json:"inSymSeed"`
 		ServerName   string `json:"serverName"`
 	}
-	body := map[string]any{"code": code, "toolVersion": version, "ek": ek, "ak": ak}
+	body := map[string]any{"code": code, "toolVersion": version, "lang": tr("fr", "en"), "ek": ek, "ak": ak}
 	if !post(server+"/v1/verify/challenge", body, &ch) {
 		return false
 	}
@@ -212,7 +213,8 @@ func run(server, code string) bool {
 		} `json:"ban"`
 	}
 	done := map[string]any{"challengeId": ch.ChallengeID, "method": sol.Method, "secret": sol.Secret,
-		"createAttestation": sol.CreateAttestation, "createSignature": sol.CreateSignature, "activateError": sol.ActivateError}
+		"createAttestation": sol.CreateAttestation, "createSignature": sol.CreateSignature, "activateError": sol.ActivateError,
+		"lang": tr("fr", "en")}
 	okHTTP := post(server+"/v1/verify/complete", done, &res)
 	fmt.Println()
 	switch res.Status {
