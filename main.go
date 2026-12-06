@@ -49,7 +49,7 @@ import (
 	"time"
 )
 
-const version = "0.2.0"
+const version = "0.2.1"
 
 // defaultServer is replaced when the official release is built:
 //

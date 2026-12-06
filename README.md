@@ -39,10 +39,13 @@ No window on your PC? `Lastban-Verification.exe --console` does the same check i
 So that the next check is instant, the tool keeps:
 
 - `%LOCALAPPDATA%\Lastban\ak.blob`: a reference to its key (useless on any other PC)
-- `%LOCALAPPDATA%Lastbanwebview`: the cache of its window (Microsoft Edge WebView2, built into Windows)
+- `%LOCALAPPDATA%\Lastban\webview`: the cache of its window (Microsoft Edge WebView2, built into Windows)
 - one key named `lastban-ak` inside your TPM (Windows "Microsoft Platform Crypto Provider")
 
 To remove everything: `Lastban-Verification.exe --cleanup`
+
+Installed from the Microsoft Store, the app keeps these files in its own folder and Windows deletes them when you
+uninstall it. Only the `lastban-ak` key stays in the TPM (harmless); the GitHub `.exe` with `--cleanup` removes it.
 
 ## Check that the download is this code
 
@@ -56,7 +59,7 @@ never on our computers. Each [release](../../releases) lists the file's SHA-256.
 
 ## License and signing
 
-MIT licence, see [`LICENSE`](LICENSE). How the official `.exe` is signed: [`CODE_SIGNING_POLICY.md`](CODE_SIGNING_POLICY.md).
+MIT licence, see [`LICENSE`](LICENSE). How the Microsoft Store package and the official `.exe` are signed: [`CODE_SIGNING_POLICY.md`](CODE_SIGNING_POLICY.md).
 
 ## Questions, security issues
 
@@ -104,10 +107,14 @@ Pas de fenêtre sur ton PC ? `Lastban-Verification.exe --console` fait la même 
 Pour que la vérification suivante soit instantanée, l'outil garde :
 
 - `%LOCALAPPDATA%\Lastban\ak.blob` : une référence vers sa clé (inutilisable sur un autre PC)
-- `%LOCALAPPDATA%Lastbanwebview` : le cache de sa fenêtre (Microsoft Edge WebView2, intégré à Windows)
+- `%LOCALAPPDATA%\Lastban\webview` : le cache de sa fenêtre (Microsoft Edge WebView2, intégré à Windows)
 - une clé nommée `lastban-ak` dans ta puce TPM (« Microsoft Platform Crypto Provider » de Windows)
 
 Pour tout supprimer : `Lastban-Verification.exe --cleanup`
+
+Installée depuis le Microsoft Store, l'application garde ces fichiers dans son propre dossier et Windows les
+supprime quand tu la désinstalles. Seule la clé `lastban-ak` reste dans la puce TPM (sans danger) ; le `.exe` de
+GitHub avec `--cleanup` la retire.
 
 ### Vérifier que le fichier téléchargé est bien ce code
 
@@ -121,7 +128,7 @@ jamais sur nos ordinateurs. Chaque [version](../../releases) indique l'empreinte
 
 ### Licence et signature
 
-Licence MIT, voir [`LICENSE`](LICENSE). Comment le `.exe` officiel est signé : [`CODE_SIGNING_POLICY.md`](CODE_SIGNING_POLICY.md).
+Licence MIT, voir [`LICENSE`](LICENSE). Comment le paquet Microsoft Store et le `.exe` officiel sont signés : [`CODE_SIGNING_POLICY.md`](CODE_SIGNING_POLICY.md).
 
 ### Questions, failles de sécurité
 

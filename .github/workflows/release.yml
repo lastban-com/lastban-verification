@@ -27,11 +27,25 @@ jobs:
           $hash = ./build.ps1 | Select-Object -Last 1
           "$hash  Lastban-Verification.exe" | Out-File -Encoding ascii bin/SHA256SUMS.txt
           Get-Content bin/SHA256SUMS.txt
+      - name: Microsoft Store package
+        # Only once the Store identity is set (repository variables STORE_NAME and STORE_PUBLISHER, copied from
+        # Partner Center > Product identity). The Store signs this package itself.
+        if: ${{ vars.STORE_NAME != '' && vars.STORE_PUBLISHER != '' }}
+        shell: pwsh
+        env:
+          STORE_NAME: ${{ vars.STORE_NAME }}
+          STORE_PUBLISHER: ${{ vars.STORE_PUBLISHER }}
+        run: ./msix/pack.ps1 -Name $env:STORE_NAME -Publisher $env:STORE_PUBLISHER -PublisherDisplayName Lastban
       - uses: actions/attest-build-provenance@v2
         with:
           subject-path: bin/Lastban-Verification.exe
+      - uses: actions/attest-build-provenance@v2
+        if: ${{ vars.STORE_NAME != '' && vars.STORE_PUBLISHER != '' }}
+        with:
+          subject-path: bin/*.msix
       - uses: softprops/action-gh-release@v2
         with:
           files: |
             bin/Lastban-Verification.exe
             bin/SHA256SUMS.txt
+            bin/*.msix

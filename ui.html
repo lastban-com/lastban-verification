@@ -214,10 +214,14 @@ window.ui = {
       $("badge").className = "badge " + kind; $("badge").innerHTML = ICON[kind];
       $("resTitle").textContent = o.kind === "ok" ? L.okTitle : o.title;
       const lines = $("resLines"); lines.replaceChildren();
-      if (o.kind === "ok" && o.title) lines.appendChild(el("p", "", o.title));
       (o.lines || []).forEach(l => lines.appendChild(el("p", "", l)));
       const extra = $("resExtra"); extra.replaceChildren();
-      if (o.kind === "ok") extra.appendChild(el("div", "back", L.back));
+      if (o.kind === "ok") {
+        // The server's message already starts with "PC verified!", which is the title: show only the rest.
+        let msg = (o.title || "").trim();
+        if (msg.startsWith(L.okTitle)) msg = msg.slice(L.okTitle.length).trim();
+        extra.appendChild(el("div", "back", msg || L.back));
+      }
       if (o.reason || o.ends || o.ref) {
         const card = el("div", "card");
         const row = (k, v) => { const r = el("div", "row"); r.append(el("span", "", k), el("span", "", v)); card.appendChild(r); return r; };

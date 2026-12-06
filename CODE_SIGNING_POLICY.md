@@ -2,21 +2,24 @@
 
 **English** · [Français](#français)
 
-Free code signing provided by [SignPath.io](https://about.signpath.io/), certificate by [SignPath Foundation](https://signpath.org/).
+## What is signed, and by whom
 
-## What is signed
+- **Microsoft Store package** (`.msix`): built from this repository by GitHub Actions
+  ([`.github/workflows/release.yml`](.github/workflows/release.yml), script [`msix/pack.ps1`](msix/pack.ps1))
+  when a version tag is pushed, then submitted to the Microsoft Store, which checks it and signs it with
+  Microsoft's certificate. This is the recommended way to install the tool.
+- **`Lastban-Verification.exe`** on the GitHub release page: not signed with a certificate (Windows may show a
+  SmartScreen warning). Instead, GitHub signs a **build attestation** proving that the file was built by
+  GitHub from this public code: `gh attestation verify Lastban-Verification.exe --repo lastban-com/lastban-verification`.
+  The build is reproducible: `build.ps1` gives a byte-for-byte identical file.
 
-Only `Lastban-Verification.exe`, built from this repository by GitHub Actions
-([`.github/workflows/release.yml`](.github/workflows/release.yml)) when a version tag is pushed.
-Nothing built on a personal computer is ever signed.
+Nothing built on a personal computer is ever published.
 
 ## Team roles
 
 - **Committers and reviewers:** members of the [lastban-com](https://github.com/lastban-com) organization
-- **Approvers:** the owners of the [lastban-com](https://github.com/lastban-com) organization
-
-Every signing request is approved manually by an approver. All members use multi-factor authentication
-on GitHub and SignPath.
+- **Approvers:** the owners of the [lastban-com](https://github.com/lastban-com) organization, who alone submit
+  packages to the Microsoft Store. All members use multi-factor authentication.
 
 ## Privacy
 
@@ -30,12 +33,16 @@ cryptographic challenge. It sends nothing else and runs nothing in the backgroun
 
 ## Français
 
-Signature de code gratuite fournie par [SignPath.io](https://about.signpath.io/), certificat de la [SignPath Foundation](https://signpath.org/).
+- **Paquet Microsoft Store** (`.msix`) : compilé à partir de ce dépôt par GitHub Actions lors de la publication
+  d'une version, puis soumis au Microsoft Store, qui le vérifie et le signe avec le certificat de Microsoft.
+  C'est la façon recommandée d'installer l'outil.
+- **`Lastban-Verification.exe`** sur la page des versions GitHub : pas signé par un certificat (Windows peut
+  afficher un avertissement SmartScreen). À la place, GitHub signe une **attestation de compilation** qui prouve
+  que le fichier a été compilé par GitHub à partir de ce code public. La compilation est reproductible.
 
-Seul `Lastban-Verification.exe` est signé, compilé à partir de ce dépôt par GitHub Actions lors de la
-publication d'une version. Rien de compilé sur un ordinateur personnel n'est signé. Chaque signature est
-approuvée à la main par un propriétaire de l'organisation [lastban-com](https://github.com/lastban-com),
-et tous les membres utilisent la double authentification.
+Rien de compilé sur un ordinateur personnel n'est publié. Seuls les propriétaires de l'organisation
+[lastban-com](https://github.com/lastban-com) soumettent les paquets au Microsoft Store, et tous les membres
+utilisent la double authentification.
 
 Confidentialité : le programme n'envoie des données qu'au serveur Lastban (lastban.com), uniquement quand
 l'utilisateur le lance pour vérifier son PC : le code affiché dans FiveM, la version de l'outil, la langue de
