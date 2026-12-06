@@ -51,6 +51,10 @@ never on our computers. Each [release](../../releases) lists the file's SHA-256.
 - **Build it yourself**: install the Go version written in [`go.mod`](go.mod), then run
   `powershell -ExecutionPolicy Bypass -File build.ps1`. You get the exact same file, byte for byte.
 
+## License and signing
+
+MIT licence, see [`LICENSE`](LICENSE). How the official `.exe` is signed: [`CODE_SIGNING_POLICY.md`](CODE_SIGNING_POLICY.md).
+
 ## Questions, security issues
 
 Found something that worries you? Open an [issue](../../issues), or for a security problem, contact us privately
@@ -108,6 +112,10 @@ jamais sur nos ordinateurs. Chaque [version](../../releases) indique l'empreinte
 - **Vérifier la signature de GitHub** : `gh attestation verify Lastban-Verification.exe --repo lastban-com/lastban-verification`
 - **Le compiler toi-même** : installe la version de Go indiquée dans [`go.mod`](go.mod), puis lance
   `powershell -ExecutionPolicy Bypass -File build.ps1`. Tu obtiens exactement le même fichier, octet pour octet.
+
+### Licence et signature
+
+Licence MIT, voir [`LICENSE`](LICENSE). Comment le `.exe` officiel est signé : [`CODE_SIGNING_POLICY.md`](CODE_SIGNING_POLICY.md).
 
 ### Questions, failles de sécurité
 
