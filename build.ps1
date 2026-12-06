@@ -9,5 +9,5 @@ $env:CGO_ENABLED = "0"
 $env:GOOS = "windows"
 $env:GOARCH = "amd64"
 New-Item -ItemType Directory -Force bin | Out-Null
-go build -trimpath -buildvcs=false -ldflags "-s -w -buildid= -X main.defaultServer=$Server" -o bin\Lastban-Verification.exe .
+go build -trimpath -buildvcs=false -ldflags "-s -w -H windowsgui -buildid= -X main.defaultServer=$Server" -o bin\Lastban-Verification.exe .
 (Get-FileHash bin\Lastban-Verification.exe -Algorithm SHA256).Hash.ToLower()

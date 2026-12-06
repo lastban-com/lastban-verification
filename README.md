@@ -14,7 +14,9 @@ This is the full source code of **Lastban-Verification.exe**, the small tool a F
    solve. This is what makes spoofers and fake chips useless.
 4. Shows the result and closes.
 
-Every line is commented: start with [`main.go`](main.go), the whole check is in the `run()` function.
+Every line is commented: start with [`main.go`](main.go), the whole check is in the `check()` function.
+The window is [`ui.html`](ui.html) (built into the .exe, loads nothing from the internet) and [`gui_windows.go`](gui_windows.go).
+No window on your PC? `Lastban-Verification.exe --console` does the same check in text mode.
 
 ## What it does NOT do
 
@@ -37,9 +39,10 @@ Every line is commented: start with [`main.go`](main.go), the whole check is in 
 So that the next check is instant, the tool keeps:
 
 - `%LOCALAPPDATA%\Lastban\ak.blob`: a reference to its key (useless on any other PC)
+- `%LOCALAPPDATA%Lastbanwebview`: the cache of its window (Microsoft Edge WebView2, built into Windows)
 - one key named `lastban-ak` inside your TPM (Windows "Microsoft Platform Crypto Provider")
 
-To remove both: `Lastban-Verification.exe --cleanup`
+To remove everything: `Lastban-Verification.exe --cleanup`
 
 ## Check that the download is this code
 
@@ -76,7 +79,9 @@ Voici le code source complet de **Lastban-Verification.exe**, le petit outil qu'
    peut résoudre. C'est ce qui rend les spoofers et les fausses puces inutiles.
 4. Il affiche le résultat et se ferme.
 
-Chaque ligne est commentée : commence par [`main.go`](main.go), toute la vérification est dans la fonction `run()`.
+Chaque ligne est commentée : commence par [`main.go`](main.go), toute la vérification est dans la fonction `check()`.
+La fenêtre, c'est [`ui.html`](ui.html) (intégrée au .exe, ne charge rien depuis internet) et [`gui_windows.go`](gui_windows.go).
+Pas de fenêtre sur ton PC ? `Lastban-Verification.exe --console` fait la même vérification en mode texte.
 
 ### Ce qu'il ne fait PAS
 
@@ -99,6 +104,7 @@ Chaque ligne est commentée : commence par [`main.go`](main.go), toute la vérif
 Pour que la vérification suivante soit instantanée, l'outil garde :
 
 - `%LOCALAPPDATA%\Lastban\ak.blob` : une référence vers sa clé (inutilisable sur un autre PC)
+- `%LOCALAPPDATA%Lastbanwebview` : le cache de sa fenêtre (Microsoft Edge WebView2, intégré à Windows)
 - une clé nommée `lastban-ak` dans ta puce TPM (« Microsoft Platform Crypto Provider » de Windows)
 
 Pour tout supprimer : `Lastban-Verification.exe --cleanup`

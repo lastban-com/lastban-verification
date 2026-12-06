@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#232a3b"/><stop offset="1" stop-color="#0b0d12"/>
+    </linearGradient>
+    <linearGradient id="lock" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff5a63"/><stop offset="1" stop-color="#e8303f"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="240" height="240" rx="54" fill="url(#bg)"/>
+  <rect x="8.5" y="8.5" width="239" height="239" rx="53.5" fill="none" stroke="#ffffff" stroke-opacity=".08"/>
+  <path d="M84 118V92a44 44 0 0 1 88 0v26" fill="none" stroke="url(#lock)" stroke-width="22" stroke-linecap="round"/>
+  <rect x="52" y="110" width="152" height="112" rx="24" fill="url(#lock)"/>
+  <!-- puce TPM -->
+  <g stroke="#0b0d12" stroke-width="7" stroke-linecap="round">
+    <path d="M110 138v-10M128 138v-10M146 138v-10M110 204v-10M128 204v-10M146 204v-10M92 156h-10M92 176h-10M164 156h10M164 176h10"/>
+  </g>
+  <rect x="92" y="138" width="72" height="56" rx="10" fill="#0b0d12"/>
+  <path d="M114 166l10 10 20-20" fill="none" stroke="#3ddc84" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
