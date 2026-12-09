@@ -2,12 +2,12 @@
 
 // Lastban-Verification.exe
 //
-// This is the small program a player runs ONCE, when a FiveM server protected by Lastban asks for it.
+// This is the small program a player runs ONCE, when a game server (FiveM, Rust) protected by Lastban asks for it.
 // It proves to the Lastban server that this PC has a real TPM 2.0 chip (the security chip built into
 // almost every PC since ~2016), then exits.
 //
 // WHAT IT DOES, step by step (see check() below):
-//  1. Asks for the 6-character code shown in FiveM (links this check to your FiveM connection).
+//  1. Asks for the 6-character code shown by the game server (links this check to your connection).
 //     The window is gui_windows.go + ui.html; console_windows.go is the text version.
 //  2. Reads the PUBLIC key of your TPM chip ("EK") and its manufacturer certificate.
 //  3. Creates (or reuses) an "attestation key" inside the TPM, named "lastban-ak".
@@ -35,11 +35,13 @@ package main
 import (
 	"bufio"
 	"bytes"
+	"context"
 	"encoding/json"
 	"errors"
 	"flag"
 	"fmt"
 	"io"
+	"net"
 	"net/http"
 	"net/url"
 	"os"
@@ -49,7 +51,7 @@ import (
 	"time"
 )
 
-const version = "0.2.1"
+const version = "0.2.2"
 
 // defaultServer is replaced when the official release is built:
 //
@@ -90,12 +92,12 @@ func errorCode(err error) string {
 	return "tpm_error"
 }
 
-// The code shown in FiveM: 6 characters, no easily confused ones (no I, O, 0, 1).
+// The code shown by the game server: 6 characters, no easily confused ones (no I, O, 0, 1).
 var codeRe = regexp.MustCompile(`^[ABCDEFGHJKLMNPQRSTUVWXYZ23456789]{6}$`)
 
 func main() {
 	server := flag.String("server", defaultServer, "Lastban server address")
-	code := flag.String("code", "", "code shown in FiveM (asked if missing)")
+	code := flag.String("code", "", "code shown by the game server (asked if missing)")
 	noPause := flag.Bool("no-pause", false, "do not wait for Enter at the end (console mode)")
 	cleanup := flag.Bool("cleanup", false, "delete everything this tool left on the PC, then exit")
 	console := flag.Bool("console", false, "use the text console instead of the window")
@@ -164,11 +166,11 @@ func check(server, code string, p progress) outcome {
 	}
 	server = strings.TrimRight(server, "/")
 
-	// Step 1: the code shown in FiveM.
+	// Step 1: the code shown by the game server.
 	code = normCode(code)
 	if !codeRe.MatchString(code) {
-		return failed(tr("Le code fait 6 caractères (lettres et chiffres), comme affiché dans FiveM.",
-			"The code is 6 characters (letters and digits), as shown in FiveM."))
+		return failed(tr("Le code fait 6 caractères (lettres et chiffres), comme affiché par le serveur de jeu.",
+			"The code is 6 characters (letters and digits), as shown by the game server."))
 	}
 
 	s := newSession(akPath())
@@ -190,7 +192,7 @@ func check(server, code string, p progress) outcome {
 	p.done(1, tr("Puce TPM 2.0 trouvée (", "TPM 2.0 chip found (")+orUnknown(ek.Manufacturer)+")")
 
 	// Step 4: send the PUBLIC data to Lastban. This is EVERYTHING the tool sends at this step:
-	//   - code        : the 6 characters from FiveM
+	//   - code        : the 6 characters from the game server
 	//   - toolVersion : this program's version
 	//   - lang        : "fr" or "en" (Windows display language), so the server answers in your language
 	//   - ek          : the TPM's public key, its manufacturer certificate (or where to download it),
@@ -295,7 +297,7 @@ func orUnknown(s string) string {
 // A refusal (banned/rejected) also returns "": the caller reads it from out.
 func post(u string, body, out any) string {
 	b, _ := json.Marshal(body)
-	c := &http.Client{Timeout: 30 * time.Second}
+	c := &http.Client{Timeout: 30 * time.Second, Transport: ipv4First}
 	resp, err := c.Post(u, "application/json", bytes.NewReader(b))
 	if err != nil {
 		return tr("Impossible de joindre le serveur Lastban. Vérifie ta connexion internet et réessaie.",
@@ -346,4 +348,19 @@ func explainTPM(err error) outcome {
 		o.Lines = []string{err.Error()}
 	}
 	return o
+}
+
+// ipv4First: the game server sees the player's IPv4 address, so the tool must reach Lastban over IPv4 too
+// (otherwise a box with IPv6 makes the two addresses differ and the check is refused). IPv6 only if IPv4 fails.
+var ipv4First = &http.Transport{
+	Proxy:               http.ProxyFromEnvironment,
+	TLSHandshakeTimeout: 15 * time.Second,
+	DialContext: func(ctx context.Context, _, addr string) (net.Conn, error) {
+		d := &net.Dialer{Timeout: 10 * time.Second}
+		c, err := d.DialContext(ctx, "tcp4", addr)
+		if err == nil {
+			return c, nil
+		}
+		return d.DialContext(ctx, "tcp6", addr)
+	},
 }

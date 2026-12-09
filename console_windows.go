@@ -44,10 +44,10 @@ func runConsole(server, code string) bool {
 	in := bufio.NewReader(os.Stdin)
 	for tries := 0; !codeRe.MatchString(normCode(code)); tries++ {
 		if tries > 0 {
-			say("✗", tr("Le code fait 6 caractères (lettres et chiffres), comme affiché dans FiveM.",
-				"The code is 6 characters (letters and digits), as shown in FiveM."))
+			say("✗", tr("Le code fait 6 caractères (lettres et chiffres), comme affiché par le serveur de jeu.",
+				"The code is 6 characters (letters and digits), as shown by the game server."))
 		}
-		fmt.Print("  " + tr("Entre le code affiché dans FiveM : ", "Enter the code shown in FiveM: "))
+		fmt.Print("  " + tr("Entre le code affiché par le serveur de jeu : ", "Enter the code shown by the game server: "))
 		line, err := in.ReadString('\n')
 		if err != nil {
 			return false
