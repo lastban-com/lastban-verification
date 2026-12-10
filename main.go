@@ -2,7 +2,7 @@
 
 // Lastban-Verification.exe
 //
-// This is the small program a player runs ONCE, when a game server (FiveM, Rust) protected by Lastban asks for it.
+// This is the small program a player runs ONCE, when a game server (Rust, Garry's Mod, CS2, Unturned...) protected by Lastban asks for it.
 // It proves to the Lastban server that this PC has a real TPM 2.0 chip (the security chip built into
 // almost every PC since ~2016), then exits.
 //

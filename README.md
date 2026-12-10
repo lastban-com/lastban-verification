@@ -2,12 +2,12 @@
 
 **English** · [Français](#français)
 
-This is the full source code of **Lastban-Verification.exe**, the small tool a FiveM server protected by
+This is the full source code of **Lastban-Verification.exe**, the small tool a game server (Rust, Garry's Mod, CS2, Unturned...) protected by
 [Lastban](https://lastban.com) asks you to run once. It is public so you can see exactly what you run.
 
 ## What it does
 
-1. Asks for the 6-character code shown in FiveM.
+1. Asks for the 6-character code shown by the game server.
 2. Finds your PC's **TPM 2.0 chip** (the security chip built into almost every PC since ~2016, the same one
    Windows 11 requires) and reads its **public** key and manufacturer certificate.
 3. Sends that public data to Lastban, which replies with a cryptographic challenge only the real chip can
@@ -30,7 +30,7 @@ No window on your PC? `Lastban-Verification.exe --console` does the same check i
 
 | Sent to Lastban | Kept by Lastban |
 |---|---|
-| the code from FiveM, the tool version, your Windows language (fr/en) | |
+| the code from the game server, the tool version, your Windows language (fr/en) | |
 | the TPM's **public** key and its manufacturer certificate | only a keyed hash (fingerprint) of the public key |
 | the public part of an attestation key, and the answer to the challenge | nothing |
 
@@ -70,12 +70,12 @@ on the Lastban Discord.
 
 ## Français
 
-Voici le code source complet de **Lastban-Verification.exe**, le petit outil qu'un serveur FiveM protégé par
+Voici le code source complet de **Lastban-Verification.exe**, le petit outil qu'un serveur de jeu (Rust, Garry's Mod, CS2, Unturned...) protégé par
 [Lastban](https://lastban.com) te demande de lancer une fois. Il est public pour que tu voies exactement ce que tu lances.
 
 ### Ce qu'il fait
 
-1. Il te demande le code de 6 caractères affiché dans FiveM.
+1. Il te demande le code de 6 caractères affiché par le serveur de jeu.
 2. Il trouve la **puce TPM 2.0** de ton PC (la puce de sécurité présente sur presque tous les PC depuis 2016,
    celle que Windows 11 exige) et lit sa clé **publique** et le certificat du fabricant.
 3. Il envoie ces données publiques à Lastban, qui répond par un défi cryptographique que seule la vraie puce
@@ -98,7 +98,7 @@ Pas de fenêtre sur ton PC ? `Lastban-Verification.exe --console` fait la même 
 
 | Envoyé à Lastban | Gardé par Lastban |
 |---|---|
-| le code de FiveM, la version de l'outil, la langue de ton Windows (fr/en) | |
+| le code du serveur de jeu, la version de l'outil, la langue de ton Windows (fr/en) | |
 | la clé **publique** de la puce et le certificat du fabricant | seulement une empreinte chiffrée (hash) de la clé publique |
 | la partie publique d'une clé d'attestation, et la réponse au défi | rien |
 

@@ -13,7 +13,7 @@
     <DisplayName>Lastban Verification</DisplayName>
     <PublisherDisplayName>{{PUBLISHER_DISPLAY}}</PublisherDisplayName>
     <Logo>Assets\StoreLogo.png</Logo>
-    <Description>Checks your PC's TPM 2.0 chip so you can join FiveM servers protected by Lastban.</Description>
+    <Description>Checks your PC's TPM 2.0 chip so you can join game servers protected by Lastban (Rust, Garry's Mod, CS2, Unturned).</Description>
   </Properties>
 
   <Dependencies>
@@ -29,7 +29,7 @@
     <Application Id="LastbanVerification" Executable="Lastban-Verification.exe" EntryPoint="Windows.FullTrustApplication">
       <uap:VisualElements
         DisplayName="Lastban Verification"
-        Description="Lastban PC check (TPM 2.0) for FiveM"
+        Description="Lastban PC check (TPM 2.0) for game servers"
         BackgroundColor="transparent"
         Square150x150Logo="Assets\Square150x150Logo.png"
         Square44x44Logo="Assets\Square44x44Logo.png">

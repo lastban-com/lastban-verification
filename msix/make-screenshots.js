@@ -27,8 +27,8 @@ function windowPNG(lang, state) {
           ui.done(2,${JSON.stringify(fr ? 'Serveur Lastban joint' : 'Lastban server reached')});
           ui.step(3,${JSON.stringify(fr ? 'Preuve cryptographique par la puce' : 'Cryptographic proof by the chip')});
           show("s-run");`,
-    ok: `ui.result({kind:"ok",title:${JSON.stringify(fr ? 'PC vérifié ! Retourne sur FiveM : la connexion à Mon Serveur RP continue toute seule.' :
-          'PC verified! Go back to FiveM: joining My RP Server continues on its own.')}});`
+    ok: `ui.result({kind:"ok",title:${JSON.stringify(fr ? 'PC vérifié ! Retourne sur Rust : tu entres sur Mon Serveur dans quelques secondes.' :
+          'PC verified! Go back to Rust: you get into My Server within a few seconds.')}});`
   }[state];
   const still = state === 'ok' ? '<style>*{transition:none!important;animation:none!important}</style>' : '';
   const html = ui.replace('<head>', '<head>' + boot).replace('</head>', still + '</head>').replace('</body>', `<script>${after}</script></body>`);
@@ -39,14 +39,14 @@ function windowPNG(lang, state) {
 
 const text = {
   fr: [
-    ['code', 'Entre le code affiché dans FiveM', 'Six caractères, et c\'est parti. Rien à installer, rien à configurer.'],
+    ['code', 'Entre le code affiché dans le jeu', 'Rust, Garry’s Mod, CS2, Unturned : six caractères, et c’est parti.'],
     ['run', 'La puce TPM de ton PC prouve qui elle est', 'Quelques secondes. L\'outil lit seulement la carte d\'identité de la puce.'],
-    ['ok', 'C\'est bon, retourne sur FiveM', 'La connexion au serveur continue toute seule.']
+    ['ok', 'C’est bon, retourne jouer', 'Tu entres sur le serveur tout seul, sans te reconnecter.']
   ],
   en: [
-    ['code', 'Enter the code shown in FiveM', 'Six characters and you are done. Nothing to set up.'],
+    ['code', 'Enter the code shown in the game', 'Rust, Garry’s Mod, CS2, Unturned: six characters and you are done.'],
     ['run', 'Your PC\'s TPM chip proves who it is', 'A few seconds. The tool only reads the chip\'s identity card.'],
-    ['ok', 'Done: go back to FiveM', 'Joining the server continues on its own.']
+    ['ok', 'Done: go back to playing', 'You get into the server on your own, no reconnect.']
   ]
 };
 

@@ -24,7 +24,7 @@ Nothing built on a personal computer is ever published.
 ## Privacy
 
 This program sends data only to the Lastban server (lastban.com), and only when the user runs it to check
-their PC for a FiveM server: the 6-character code shown in FiveM, the tool version, the Windows display
+their PC for a game server: the 6-character code shown by the game, the tool version, the Windows display
 language, the **public** key and manufacturer certificate of the PC's TPM chip, and the answer to a
 cryptographic challenge. It sends nothing else and runs nothing in the background. Details are in the
 [README](README.md#what-is-sent-what-is-kept) and the [Lastban privacy policy](https://lastban.com/privacy.html).
@@ -45,7 +45,7 @@ Rien de compilé sur un ordinateur personnel n'est publié. Seuls les propriéta
 utilisent la double authentification.
 
 Confidentialité : le programme n'envoie des données qu'au serveur Lastban (lastban.com), uniquement quand
-l'utilisateur le lance pour vérifier son PC : le code affiché dans FiveM, la version de l'outil, la langue de
+l'utilisateur le lance pour vérifier son PC : le code affiché par le jeu, la version de l'outil, la langue de
 Windows, la clé **publique** et le certificat fabricant de la puce TPM, et la réponse à un défi
 cryptographique. Rien d'autre. Détails dans le [README](README.md#ce-qui-est-envoyé-ce-qui-est-gardé) et la
 [politique de confidentialité](https://lastban.com/fr/privacy.html).
